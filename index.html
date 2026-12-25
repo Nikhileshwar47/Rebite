@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Food Rescue Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <span class="logo-icon">♻</span>
+        <span>FoodRescue</span>
+    </div>
+
+    <nav>
+        <button onclick="showPortal('customer')">Customer</button>
+        <button onclick="showPortal('owner')">Shop Owner</button>
+        <button onclick="showPortal('admin')">Admin</button>
+    </nav>
+
+    <div class="nav-actions">
+        <button id="themeToggle" class="theme-button" onclick="toggleTheme()">🌙 Night</button>
+    </div>
+
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero reveal">
+
+    <div class="hero-content">
+
+        <span class="hero-label">SMART FOOD RESCUE PLATFORM</span>
+
+        <h1>
+            Save Food.<br>
+            <span>Save Money.</span>
+        </h1>
+
+        <p>
+            Discover delicious surplus food at discounted prices
+            while helping reduce food waste.
+        </p>
+
+        <button class="primary-button" onclick="showPortal('customer')">
+            Explore Food →
+        </button>
+
+    </div>
+
+    <div class="hero-visual">
+        <div class="hero-circle">🍱</div>
+        <div class="hero-small-card">♻ Reduce Food Waste</div>
+    </div>
+
+</section>
+
+
+<!-- CUSTOMER PORTAL -->
+
+<main id="customer" class="portal customer-theme">
+
+    <div class="section-heading reveal">
+
+        <div>
+            <span class="section-label">CUSTOMER EXPERIENCE</span>
+            <h2>Discover Rescued Food</h2>
+            <p>Good food. Better prices. Less waste.</p>
+        </div>
+
+        <button class="cart-button" onclick="showCart()">
+            🛒 My Cart <span id="cartCount">0</span>
+        </button>
+
+    </div>
+
+
+    <!-- SEARCH AND FILTER -->
+
+    <div class="filter-panel reveal">
+
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search food..."
+        >
+
+        <select id="categoryFilter">
+            <option value="all">All Categories</option>
+            <option value="Pizza">Pizza</option>
+            <option value="Burger">Burger</option>
+            <option value="Meals">Meals</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Dessert">Dessert</option>
+            <option value="Drinks">Drinks</option>
+        </select>
+
+        <select id="sortFilter">
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+        </select>
+
+    </div>
+
+
+    <!-- FOOD LIST -->
+
+    <div id="foodContainer" class="food-grid"></div>
+
+
+    <!-- CART SECTION -->
+
+    <section id="cartSection" class="content-card hidden">
+
+        <div class="section-heading">
+            <h2>🛒 Your Cart</h2>
+            <button class="close-button" onclick="closeCart()">✕</button>
+        </div>
+
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            <h3>Subtotal: <span id="cartSubtotal">₹0.00</span></h3>
+
+            <button class="primary-button" onclick="openCheckout()">
+                Proceed to Checkout →
+            </button>
+        </div>
+
+    </section>
+
+
+    <!-- CHECKOUT SECTION -->
+
+    <section id="checkoutSection" class="content-card hidden">
+
+        <div class="section-heading">
+            <div>
+                <span class="section-label">ORDER DETAILS</span>
+                <h2>Checkout</h2>
+            </div>
+
+            <button class="close-button" onclick="closeCheckout()">✕</button>
+        </div>
+
+
+        <div class="checkout-layout">
+
+            <!-- CUSTOMER FORM -->
+
+            <div class="checkout-form">
+
+                <h3>Customer Information</h3>
+
+                <form id="checkoutForm">
+
+                    <label>Full Name</label>
+                    <input type="text" id="customerName" required>
+
+                    <label>Mobile Number</label>
+                    <input
+                        type="tel"
+                        id="mobile"
+                        pattern="[6-9][0-9]{9}"
+                        maxlength="10"
+                        placeholder="10 digit mobile number"
+                        required
+                    >
+
+                    <label>Door Number</label>
+                    <input type="text" id="door" required>
+
+                    <label>Street</label>
+                    <input type="text" id="street" required>
+
+                    <label>Area</label>
+                    <input type="text" id="area" required>
+
+                    <label>City</label>
+                    <input type="text" id="city" required>
+
+                    <label>Pincode</label>
+                    <input
+                        type="text"
+                        id="pincode"
+                        pattern="[0-9]{6}"
+                        maxlength="6"
+                        required
+                    >
+
+                    <label>Order Type</label>
+
+                    <select id="deliveryOption">
+                        <option value="delivery">Home Delivery</option>
+                        <option value="pickup">Shop Pickup</option>
+                    </select>
+
+                    <button type="submit" class="primary-button full-button">
+                        Place Order
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            <!-- ORDER SUMMARY -->
+
+            <div class="order-summary">
+
+                <h3>Order Summary</h3>
+
+                <div id="checkoutItems"></div>
+
+                <hr>
+
+                <div class="bill-row">
+                    <span>Total Products</span>
+                    <span id="totalProducts">0</span>
+                </div>
+
+                <div class="bill-row">
+                    <span>Total Quantity</span>
+                    <span id="totalQuantity">0</span>
+                </div>
+
+                <div class="bill-row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0.00</span>
+                </div>
+
+                <div class="bill-row">
+                    <span>GST (Illustrative 5%)</span>
+                    <span id="gstAmount">₹0.00</span>
+                </div>
+
+                <div class="bill-row">
+                    <span>Delivery Charge</span>
+                    <span id="deliveryCharge">₹0.00</span>
+                </div>
+
+                <div class="bill-row total-row">
+                    <span>Grand Total</span>
+                    <span id="grandTotal">₹0.00</span>
+                </div>
+
+                <p id="estimatedTime" class="delivery-time">
+                    Estimated delivery: 30–45 minutes
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CUSTOMER ORDER HISTORY -->
+
+    <section class="content-card reveal">
+
+        <h2>📦 My Orders</h2>
+
+        <div id="orderContainer"></div>
+
+    </section>
+
+</main>
+
+
+
+<!-- SHOP OWNER PORTAL -->
+
+<main id="owner" class="portal owner-theme hidden">
+
+    <div class="section-heading reveal">
+
+        <div>
+            <span class="section-label">SHOP MANAGEMENT</span>
+            <h2>Shop Owner Dashboard</h2>
+            <p>Manage surplus food and customer orders.</p>
+        </div>
+
+    </div>
+
+
+    <!-- OWNER STATS -->
+
+    <div class="stats-grid reveal">
+
+        <div class="stat-card">
+            <h3 id="ownerListings">0</h3>
+            <p>Food Listings</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="ownerOrders">0</h3>
+            <p>Total Orders</p>
+        </div>
+
+    </div>
+
+
+    <!-- ADD FOOD -->
+
+    <section class="content-card reveal">
+
+        <h2>➕ Add New Food</h2>
+
+        <form id="foodForm" class="owner-form">
+
+            <div>
+                <label>Food Name</label>
+                <input type="text" id="foodName" required>
+            </div>
+
+            <div>
+                <label>Category</label>
+
+                <select id="foodCategory">
+                    <option>Pizza</option>
+                    <option>Burger</option>
+                    <option>Meals</option>
+                    <option>Snacks</option>
+                    <option>Dessert</option>
+                    <option>Drinks</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Shop Name</label>
+                <input type="text" id="shopName" required>
+            </div>
+
+            <div>
+                <label>Food Image URL</label>
+                <input type="url" id="foodImage" placeholder="https://example.com/image.jpg">
+            </div>
+
+            <div>
+                <label>Original Price (₹)</label>
+                <input type="number" id="originalPrice" min="1" step="0.01" required>
+            </div>
+
+            <div>
+                <label>Discount (%)</label>
+                <input type="number" id="discount" min="0" max="90" required>
+            </div>
+
+            <div>
+                <label>Available Quantity</label>
+                <input type="number" id="quantity" min="1" required>
+            </div>
+
+            <div>
+                <label>Preparation Time</label>
+                <input type="text" id="preparationTime" placeholder="e.g. 20 minutes" required>
+            </div>
+
+            <div>
+                <label>Delivery Radius (KM)</label>
+                <input type="number" id="deliveryRadius" min="0" step="0.1" required>
+            </div>
+
+            <div class="full-width">
+                <label>Storage and Handling Details</label>
+                <textarea id="storageDetails" required></textarea>
+            </div>
+
+            <button type="submit" class="owner-button full-width">
+                Add Food Listing
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- OWNER LISTINGS -->
+
+    <section class="content-card reveal">
+
+        <h2>My Food Listings</h2>
+
+        <div id="ownerFoodContainer" class="owner-list"></div>
+
+    </section>
+
+
+    <!-- OWNER ORDERS -->
+
+    <section class="content-card reveal">
+
+        <h2>Customer Orders</h2>
+
+        <div id="ownerOrderContainer"></div>
+
+    </section>
+
+</main>
+
+
+
+<!-- ADMIN PORTAL -->
+
+<main id="admin" class="portal admin-theme hidden">
+
+    <div class="section-heading reveal">
+
+        <div>
+            <span class="section-label">PLATFORM CONTROL</span>
+            <h2>Administrator Dashboard</h2>
+            <p>Monitor and manage the platform.</p>
+        </div>
+
+    </div>
+
+
+    <!-- ADMIN STATISTICS -->
+
+    <div class="stats-grid reveal">
+
+        <div class="stat-card">
+            <h3 id="totalUsers">0</h3>
+            <p>Total Users</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="totalShops">0</h3>
+            <p>Total Shops</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="totalListings">0</h3>
+            <p>Total Listings</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="totalOrders">0</h3>
+            <p>Total Orders</p>
+        </div>
+
+    </div>
+
+
+    <section class="content-card reveal">
+
+        <h2>All Food Listings</h2>
+
+        <div id="adminFoodContainer"></div>
+
+    </section>
+
+
+    <section class="content-card reveal">
+
+        <h2>All Orders</h2>
+
+        <div id="adminOrdersContainer"></div>
+
+    </section>
+
+
+    <section class="content-card reveal">
+
+        <h2>📊 Reports</h2>
+
+        <div id="reportsContainer"></div>
+
+    </section>
+
+
+    <section class="content-card reveal">
+
+        <h2>🔔 Notifications</h2>
+
+        <div id="adminNotifications"></div>
+
+    </section>
+
+</main>
+
+
+
+<!-- ORDER SUCCESS POPUP -->
+
+<div id="successPopup" class="popup-overlay hidden">
+
+    <div class="popup-box">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Order Confirmed!</h2>
+
+        <p>Your order has been successfully placed.</p>
+
+        <h3 id="confirmationOrderID"></h3>
+
+        <h2 id="confirmationAmount"></h2>
+
+        <button class="primary-button" onclick="closeSuccessPopup()">
+            Continue Shopping
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- NOTIFICATION -->
+
+<div id="toast" class="toast"></div>
+
+
+
+<footer>
+
+    <h3>♻ Smart Food Rescue Platform</h3>
+
+    <p>Save Food. Save Money. Reduce Food Waste.</p>
+
+    <p>© 2026 Smart Food Rescue Platform</p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
